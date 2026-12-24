@@ -8,7 +8,7 @@
 }
 
 :root {
-    color-scheme: dark;
+    color-scheme: light dark;
 
     --bg: oklch(16% 0.018 215);
     --surface: oklch(22% 0.025 215);
@@ -20,8 +20,32 @@
     --accent-soft: oklch(78% 0.13 200 / 0.14);
     --good: oklch(78% 0.16 145);
     --tag-bg: oklch(28% 0.04 200 / 0.55);
+    --heading-from: oklch(99% 0.005 215);
+    --heading-to: oklch(82% 0.03 215);
+    --glow-opacity: 1;
+    --glow-blend: screen;
 
     --noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* Same light palette as the blog (_sass/_variables.scss) */
+@media (prefers-color-scheme: light) {
+    :root {
+        --bg: oklch(98.5% 0.005 215);
+        --surface: oklch(100% 0 0);
+        --text: oklch(22% 0.025 215);
+        --text-muted: oklch(44% 0.025 215);
+        --text-dim: oklch(53% 0.025 215);
+        --border: oklch(89% 0.015 215);
+        --accent: oklch(50% 0.10 215);
+        --accent-soft: oklch(50% 0.10 215 / 0.10);
+        --good: oklch(60% 0.16 145);
+        --tag-bg: oklch(94% 0.02 200 / 0.7);
+        --heading-from: oklch(22% 0.025 215);
+        --heading-to: oklch(40% 0.05 215);
+        --glow-opacity: 0.3;
+        --glow-blend: normal;
+    }
 }
 
 * { box-sizing: border-box; }
@@ -51,13 +75,14 @@ body {
     pointer-events: none;
     z-index: 0;
     overflow: hidden;
+    opacity: var(--glow-opacity);
 }
 
 .aurora .blob {
     position: absolute;
     border-radius: 50%;
     filter: blur(96px);
-    mix-blend-mode: screen;
+    mix-blend-mode: var(--glow-blend);
     will-change: transform;
     opacity: 0.45;
 }
@@ -116,15 +141,17 @@ body {
     margin: 0 0 24px;
     padding: 5px 12px 5px 10px;
     background: var(--accent-soft);
-    border: 1px solid oklch(78% 0.13 200 / 0.25);
+    border: 1px solid color-mix(in oklab, var(--accent) 25%, transparent);
     border-radius: 999px;
     font-size: 12px;
     letter-spacing: 0.06em;
-    color: oklch(85% 0.10 200);
+    color: var(--accent);
     width: max-content;
     backdrop-filter: blur(8px) saturate(140%);
     -webkit-backdrop-filter: blur(8px) saturate(140%);
 }
+
+.eyebrow a { color: inherit; text-underline-offset: 3px; }
 
 .eyebrow .pulse {
     width: 7px;
@@ -149,7 +176,7 @@ body {
     letter-spacing: -0.025em;
     line-height: 1.05;
     margin: 0;
-    background: linear-gradient(180deg, oklch(99% 0.005 215) 0%, oklch(82% 0.03 215) 100%);
+    background: linear-gradient(180deg, var(--heading-from) 0%, var(--heading-to) 100%);
     -webkit-background-clip: text;
             background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -252,7 +279,7 @@ body {
 .social-row a:hover,
 .social-row a:focus-visible {
     color: var(--text);
-    background: oklch(28% 0.025 215 / 0.6);
+    background: var(--accent-soft);
     transform: translateY(-1px);
     outline: none;
 }
